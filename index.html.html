@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud de Acceso a la Información Pública - Cayma</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+    .container { max-width: 850px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { text-align: center; font-size: 18px; color: #1b365d; margin-bottom: 5px; }
+    p.sub { text-align: center; font-size: 12px; color: #555; margin-top: 0; }
+    h2 { background: #1b365d; color: #fff; font-size: 14px; padding: 8px 12px; border-radius: 4px; margin-top: 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .full { grid-column: span 2; }
+    label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #333; }
+    input[type="text"], input[type="email"], input[type="date"], select, textarea {
+      width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 13px;
+    }
+    .checks { display: flex; flex-wrap: wrap; gap: 15px; font-size: 13px; margin-top: 5px; }
+    .checks label { font-weight: normal; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    button {
+      display: block; width: 100%; padding: 14px; background: #0056b3; color: #fff; border: none;
+      border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px;
+    }
+    button:hover { background: #003d82; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .full { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>MUNICIPALIDAD DISTRITAL DE CAYMA<br>SOLICITUD DE ACCESO A LA INFORMACIÓN PÚBLICA</h1>
+  <p class="sub">TUO de la Ley N° 27806 (D.S. N° 021-2019-JUS) | Reglamento D.S. N° 007-2024-JUS</p>
+
+  <form id="formSolicitud">
+    <h2>I. FUNCIONARIO RESPONSABLE (Opcional / Uso de la Entidad)</h2>
+    <div class="grid">
+      <div class="full"><label>Funcionario/a responsable de atender la solicitud:</label><input type="text" id="funcionario"></div>
+    </div>
+
+    <h2>II. REQUISITOS OBLIGATORIOS DE LA SOLICITUD</h2>
+    <div class="grid">
+      <div class="full"><label>1. Nombres y Apellidos / Razón Social:</label><input type="text" id="nombres" required></div>
+      <div><label>2. Documento de Identificación / RUC:</label><input type="text" id="documento" required></div>
+      <div><label>Domicilio (Av/Calle/Jr/Psj - N° - Urb. - Distrito - Prov. - Dpto.):</label><input type="text" id="domicilio" required></div>
+      <div class="full"><label>3. Pedido concreto y preciso de información:</label><textarea id="pedido" rows="4" required></textarea></div>
+      <div class="full">
+        <label>4. Forma o medio para la entrega de información:</label>
+        <div class="checks">
+          <label><input type="checkbox" name="entrega" value="Copia Simple"> Copia Simple</label>
+          <label><input type="checkbox" name="entrega" value="CD"> CD</label>
+          <label><input type="checkbox" name="entrega" value="Correo Electrónico"> Correo Electrónico</label>
+          <label><input type="checkbox" name="entrega" value="Aplicaciones Móviles de Mensajería Instantánea"> Mensajería Instantánea</label>
+          <label><input type="checkbox" name="entrega" value="Otro"> Otro</label>
+        </div>
+      </div>
+    </div>
+
+    <h2>III. REQUISITOS OPCIONALES DE LA SOLICITUD</h2>
+    <div class="grid">
+      <div class="full"><label>5. Dependencia que posee la información:</label><input type="text" id="dependencia"></div>
+      <div><label>6. Teléfono:</label><input type="text" id="telefono"></div>
+      <div><label>7. Correo Electrónico:</label><input type="email" id="correo"></div>
+      <div><label>8. Sexo:</label><select id="sexo"><option value="">-- Seleccione --</option><option>Femenino</option><option>Masculino</option></select></div>
+      <div><label>9. Edad:</label><input type="text" id="edad"></div>
+      <div><label>10. Autoidentificación Étnica:</label><input type="text" id="etnia"></div>
+      <div><label>11. Discapacidad:</label><input type="text" id="discapacidad"></div>
+      <div><label>12. Lengua Materna:</label><input type="text" id="lengua"></div>
+      <div><label>13. Área Geográfica de Procedencia:</label><input type="text" id="area"></div>
+    </div>
+
+    <h2>IV. MODALIDAD DE NOTIFICACIÓN</h2>
+    <div class="checks">
+      <label><input type="checkbox" name="notif" value="A) Por correo electrónico"> A) Correo Electrónico</label>
+      <label><input type="checkbox" name="notif" value="B) Aplicaciones móviles de mensajería instantánea"> B) Mensajería Instantánea</label>
+      <label><input type="checkbox" name="notif" value="C) A domicilio"> C) A Domicilio</label>
+      <label><input type="checkbox" name="notif" value="D) Otro"> D) Otro</label>
+    </div>
+
+    <div class="grid" style="margin-top:15px;">
+      <div class="full"><label>Observaciones:</label><textarea id="observaciones" rows="2"></textarea></div>
+      <div><label>Fecha:</label><input type="date" id="fecha" required></div>
+    </div>
+
+    <button type="button" onclick="descargarWord()">Descargar Formulario en Word (.doc)</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('fecha').valueAsDate = new Date();
+
+  function getChecked(name) {
+    return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => `[X] ${el.value}`).join(' &nbsp;&nbsp; ') || 'Ninguno seleccionado';
+  }
+
+  function descargarWord() {
+    const val = id => document.getElementById(id).value || '';
+    const htmlWord = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>Solicitud Cayma</title>
+      <style>
+        body { font-family: Arial, sans-serif; font-size: 10pt; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #000; padding: 6px; vertical-align: top; }
+        th { background-color: #e6e6e6; text-align: left; font-size: 9pt; }
+        .center { text-align: center; }
+      </style></head>
+      <body>
+        <table>
+          <tr>
+            <td class="center" width="30%"><strong>MUNICIPALIDAD DISTRITAL DE CAYMA</strong><br><small>Pza. Principal de Cayma Nro. 408<br>www.municayma.gob.pe</small></td>
+            <td class="center" width="45%"><strong>SOLICITUD DE ACCESO A LA INFORMACIÓN PÚBLICA</strong><br><small>TUO de la Ley N° 27806 (D.S. N° 021-2019-JUS)<br>Reglamento aprobado por D.S. N° 007-2024-JUS</small></td>
+            <td width="25%"><strong>N° Expediente / Registro:</strong><br><br><small>Sello de recepción</small></td>
+          </tr>
+        </table>
+
+        <table>
+          <tr><th>I. FUNCIONARIO/A RESPONSABLE DE ATENDER LA SOLICITUD (A ser completado por la entidad)</th></tr>
+          <tr><td>${val('funcionario') || '&nbsp;'}</td></tr>
+        </table>
+
+        <table>
+          <tr><th colspan="2">II. REQUISITOS OBLIGATORIOS DE LA SOLICITUD</th></tr>
+          <tr><td colspan="2"><strong>1. Nombres y Apellidos / Razón Social:</strong> ${val('nombres')}</td></tr>
+          <tr><td width="40%"><strong>2. Documento de Identificación / RUC:</strong> ${val('documento')}</td>
+              <td width="60%"><strong>Domicilio:</strong> ${val('domicilio')}</td></tr>
+          <tr><td colspan="2"><strong>3. Pedido concreto y preciso de información:</strong><br>${val('pedido').replace(/\n/g, '<br>')}</td></tr>
+          <tr><td colspan="2"><strong>4. Forma o medio para la entrega de información:</strong><br>${getChecked('entrega')}</td></tr>
+        </table>
+
+        <table>
+          <tr><th colspan="2">III. REQUISITOS OPCIONALES DE LA SOLICITUD</th></tr>
+          <tr><td colspan="2"><strong>5. Dependencia que posee la información:</strong> ${val('dependencia')}</td></tr>
+          <tr><td><strong>6. Teléfono:</strong> ${val('telefono')}</td><td><strong>7. Correo Electrónico:</strong> ${val('correo')}</td></tr>
+          <tr><td><strong>8. Sexo:</strong> ${val('sexo')}</td><td><strong>9. Edad:</strong> ${val('edad')}</td></tr>
+          <tr><td><strong>10. Autoidentificación Étnica:</strong> ${val('etnia')}</td><td><strong>11. Discapacidad:</strong> ${val('discapacidad')}</td></tr>
+          <tr><td><strong>12. Lengua Materna:</strong> ${val('lengua')}</td><td><strong>13. Área Geográfica de Procedencia:</strong> ${val('area')}</td></tr>
+        </table>
+
+        <table>
+          <tr><th>IV. MODALIDAD DE NOTIFICACIÓN</th></tr>
+          <tr><td>${getChecked('notif')}</td></tr>
+          <tr><td><strong>Observaciones:</strong> ${val('observaciones')}</td></tr>
+        </table>
+
+        <table>
+          <tr>
+            <td width="50%" height="70" class="center"><br><br>____________________________________<br>Firma o Huella Digital del Solicitante</td>
+            <td width="50%" class="center"><br><strong>Fecha:</strong> ${val('fecha')}</td>
+          </tr>
+        </table>
+      </body></html>`;
+
+    const blob = new Blob(['\ufeff', htmlWord], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Solicitud_Acceso_Informacion_${val('nombres') || 'Cayma'}.doc`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>
